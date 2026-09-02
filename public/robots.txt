@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://portfolio-teal-nine-38.vercel.app/sitemap.xml
