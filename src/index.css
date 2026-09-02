@@ -11,10 +11,10 @@
     
     --text-primary: #f8fafc;
     --text-secondary: #94a3b8;
+    --text-muted: #64748b;
     
     --accent-main: #38bdf8;
     --accent-light: #7dd3fc;
-    --accent-lighter: #bae6fd;
     --accent-dark: #0284c7;
     --accent-rgb: 56, 189, 248;
     
@@ -56,7 +56,7 @@ body {
   background: var(--accent-main);
 }
 
-/* Custom Glass utilities */
+/* Glass utilities */
 .glass-panel {
   background: rgba(11, 19, 41, 0.85);
   backdrop-filter: blur(12px);
@@ -74,6 +74,13 @@ body {
 .glass-card:hover {
   border-color: var(--accent-main);
   box-shadow: 0 0 30px var(--glow-color);
+}
+
+/* Architecture Terminal Visual */
+.dark-terminal {
+  background-color: #030712 !important;
+  color: #f8fafc !important;
+  border-color: rgba(56, 189, 248, 0.25) !important;
 }
 
 /* Dynamic Text & Color Helpers */
@@ -115,13 +122,6 @@ body {
 
 .text-theme-accent {
   color: var(--accent-light);
-}
-
-/* Architecture Terminal Panel */
-.dark-terminal {
-  background-color: #030712 !important;
-  color: #f8fafc !important;
-  border-color: rgba(56, 189, 248, 0.2) !important;
 }
 
 /* Animation utilities */

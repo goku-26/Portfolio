@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, Sun, Moon, FileDown, ExternalLink } from 'lucide-react';
+import { Menu, X, FileDown, ExternalLink } from 'lucide-react';
 
-export default function Navbar({ theme, toggleTheme, openResumeModal }) {
+export default function Navbar({ openResumeModal }) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -99,7 +99,7 @@ export default function Navbar({ theme, toggleTheme, openResumeModal }) {
               key={link.name}
               href={link.href}
               onClick={() => setMobileMenuOpen(false)}
-              className="block px-3 py-2 text-base font-medium text-zinc-200 hover:text-cyan-400 hover:bg-zinc-800/50 rounded-md"
+              className="block px-3 py-2 text-base font-medium text-zinc-200 hover:text-theme-accent hover:bg-zinc-800/50 rounded-md"
             >
               {link.name}
             </a>
@@ -110,7 +110,7 @@ export default function Navbar({ theme, toggleTheme, openResumeModal }) {
                 setMobileMenuOpen(false);
                 openResumeModal();
               }}
-              className="w-full flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-cyan-300 bg-cyan-950/60 border border-cyan-500/40 rounded-lg"
+              className="w-full flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold theme-badge rounded-lg"
             >
               <FileDown className="w-4 h-4" />
               <span>Download Resume</span>

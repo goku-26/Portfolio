@@ -20,10 +20,8 @@ export default function App() {
   useEffect(() => {
     const root = document.documentElement;
     root.classList.add('dark');
-    root.classList.remove('light', 'theme-violet', 'theme-orange', 'theme-lime');
-    root.classList.add('theme-emerald');
-    localStorage.removeItem('gokul_portfolio_theme');
-    localStorage.removeItem('gokul_portfolio_color_theme');
+    root.classList.remove('light');
+    localStorage.setItem('gokul_portfolio_theme', 'dark');
   }, []);
 
   return (
