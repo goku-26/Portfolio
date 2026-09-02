@@ -66,16 +66,8 @@ export default function Navbar({ theme, toggleTheme, openResumeModal }) {
             ))}
           </div>
 
-          {/* Actions: Theme Toggle + Resume CTA */}
+          {/* Actions: Resume CTA */}
           <div className="hidden md:flex items-center space-x-3">
-            <button
-              onClick={toggleTheme}
-              aria-label="Toggle Theme"
-              className="p-2 text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800/60 rounded-lg transition-colors border border-zinc-800/40"
-            >
-              {theme === 'dark' ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-theme-accent" />}
-            </button>
-
             <button
               onClick={openResumeModal}
               className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold uppercase tracking-wider theme-badge rounded-lg transition-all shadow-sm"
@@ -88,13 +80,6 @@ export default function Navbar({ theme, toggleTheme, openResumeModal }) {
 
           {/* Mobile Menu Button */}
           <div className="md:hidden flex items-center gap-2">
-            <button
-              onClick={toggleTheme}
-              aria-label="Toggle Theme"
-              className="p-2 text-zinc-400 hover:text-zinc-100 rounded-lg border border-zinc-800/40"
-            >
-              {theme === 'dark' ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-cyan-500" />}
-            </button>
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="p-2 text-zinc-300 hover:text-white rounded-lg focus:outline-none"

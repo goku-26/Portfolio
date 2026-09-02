@@ -13,76 +13,42 @@ import About from './components/About';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import ResumeModal from './components/ResumeModal';
-import ThemeSwitcher from './components/ThemeSwitcher';
 
 export default function App() {
-  const [theme, setTheme] = useState(() => {
-    return localStorage.getItem('gokul_portfolio_theme') || 'dark';
-  });
-
-  const [colorTheme, setColorTheme] = useState(() => {
-    return localStorage.getItem('gokul_portfolio_color_theme') || 'emerald';
-  });
-
   const [isResumeOpen, setIsResumeOpen] = useState(false);
 
   useEffect(() => {
     const root = document.documentElement;
-    if (theme === 'dark') {
-      root.classList.add('dark');
-      root.classList.remove('light');
-    } else {
-      root.classList.add('light');
-      root.classList.remove('dark');
-    }
-    localStorage.setItem('gokul_portfolio_theme', theme);
-  }, [theme]);
-
-  useEffect(() => {
-    const root = document.documentElement;
-    root.classList.remove('theme-violet', 'theme-emerald', 'theme-orange', 'theme-lime');
-    root.classList.add(`theme-${colorTheme}`);
-    localStorage.setItem('gokul_portfolio_color_theme', colorTheme);
-  }, [colorTheme]);
-
-  const toggleTheme = () => {
-    setTheme(prev => prev === 'dark' ? 'light' : 'dark');
-  };
+    root.classList.add('dark');
+    root.classList.remove('light', 'theme-violet', 'theme-orange', 'theme-lime');
+    root.classList.add('theme-emerald');
+    localStorage.removeItem('gokul_portfolio_theme');
+    localStorage.removeItem('gokul_portfolio_color_theme');
+  }, []);
 
   return (
-    <div className="min-h-screen bg-zinc-950 text-zinc-100 dark:bg-zinc-950 dark:text-zinc-100 light:bg-slate-50 light:text-slate-900 transition-colors duration-300">
+    <div className="min-h-screen bg-[#030712] text-slate-100 transition-colors duration-300">
       
       {/* Navbar */}
-      <Navbar
-        theme={theme}
-        toggleTheme={toggleTheme}
-        colorTheme={colorTheme}
-        openResumeModal={() => setIsResumeOpen(true)}
-      />
+      <Navbar openResumeModal={() => setIsResumeOpen(true)} />
 
       {/* Main Content Sections */}
       <main>
-        <Hero colorTheme={colorTheme} openResumeModal={() => setIsResumeOpen(true)} />
-        <RecruiterSnapshot colorTheme={colorTheme} />
-        <Experience colorTheme={colorTheme} />
-        <Projects colorTheme={colorTheme} />
-        <Skills colorTheme={colorTheme} />
-        <Mindset colorTheme={colorTheme} />
-        <Achievements colorTheme={colorTheme} />
-        <GitHubSection colorTheme={colorTheme} />
-        <LeetCodeSection colorTheme={colorTheme} />
-        <About colorTheme={colorTheme} />
-        <Contact colorTheme={colorTheme} openResumeModal={() => setIsResumeOpen(true)} />
+        <Hero openResumeModal={() => setIsResumeOpen(true)} />
+        <RecruiterSnapshot />
+        <Experience />
+        <Projects />
+        <Skills />
+        <Mindset />
+        <Achievements />
+        <GitHubSection />
+        <LeetCodeSection />
+        <About />
+        <Contact openResumeModal={() => setIsResumeOpen(true)} />
       </main>
 
       {/* Footer */}
-      <Footer colorTheme={colorTheme} />
-
-      {/* Interactive Live Color Theme Switcher */}
-      <ThemeSwitcher
-        currentTheme={colorTheme}
-        onSelectTheme={setColorTheme}
-      />
+      <Footer />
 
       {/* Resume Viewer / Download Modal */}
       <ResumeModal
